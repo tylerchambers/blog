@@ -4,11 +4,11 @@ description: Why growing authorization systems need relationships and policy dec
 pubDate: 2026-07-05
 ---
 
-A key part of developing a multiuser app is deciding how you will represent "who can access what." 
+A key part of developing a multiuser app is deciding how you will represent "who can access what."
 
-Normally this begins in a pretty naive fashion, divide up your classes of users (who is accessing) and your classes of objects (what is being accessed). Write something to the database to denote which class a user or object belongs to. Sprinkle in conditionals at object access time. 
+Normally this begins in a pretty naive fashion, divide up your classes of users (who is accessing) and your classes of objects (what is being accessed). Write something to the database to denote which class a user or object belongs to. Sprinkle in conditionals at object access time.
 
-E.g: 
+E.g:
 
 ```python
 def can_user_view_document(user: User, doc: Document) -> bool:
@@ -19,7 +19,7 @@ def can_user_view_document(user: User, doc: Document) -> bool:
 	return False
 ```
 
-Above we have two classes of users. You're an admin or non-admin, and you're a document owner or not. 
+Above we have two classes of users. You're an admin or non-admin, and you're a document owner or not.
 
 Over time a PM will assign you a ticket with something like "Users want to share documents with each other." or "Engineers need to be able to see all documents in a given folder, if the folder was shared with engineers, except Steve because he's weird and will bikeshed this to death."
 

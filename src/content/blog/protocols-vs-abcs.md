@@ -4,15 +4,15 @@ description: When to prefer Python protocols for structural typing and when abst
 pubDate: 2026-07-12
 ---
 
-Structural typing and subtyping is very good. So good that in 2019 Python adopted [Protocols](https://typing.python.org/en/latest/spec/protocol.html) via [PEP 544](https://peps.python.org/pep-0544/). 
+Structural typing and subtyping is very good. So good that in 2019 Python adopted [Protocols](https://typing.python.org/en/latest/spec/protocol.html) via [PEP 544](https://peps.python.org/pep-0544/).
 
 After the introduction of protocols, many were excited to begin using them instead of [Abstract Base Classes (ABCs)](https://docs.python.org/3/library/abc.html). However, many developers are overly eager to reach for protocols without considering rather an ABC might fit better.
 
 ## Mostly, you should just use a protocol.
 
-Python’s `Protocol` fits both modern type checking and the language’s traditional preference for duck typing. A class need not inherit from `SomeBase`, it only needs to provide the operations that a `SomeBase` consumer users. This makes protocols a good default for application dependencies. 
+Python’s `Protocol` fits both modern type checking and the language’s traditional preference for duck typing. A class need not inherit from `SomeBase`, it only needs to provide the operations that a `SomeBase` consumer users. This makes protocols a good default for application dependencies.
 
-Conveniently, they also let you completely avoid arguments about the merits of inheritance with your coworkers.  
+Conveniently, they also let you completely avoid arguments about the merits of inheritance with your coworkers.
 
 ### DI
 
@@ -49,7 +49,7 @@ class DocumentPublisher:
         )
 ```
 
-Very nice! Now we can swap out BlobStore with any implementation we like. We can wrap the default s3 client, roll our own, whatever. 
+Very nice! Now we can swap out BlobStore with any implementation we like. We can wrap the default s3 client, roll our own, whatever.
 
 ### Adapting third-party and legacy types
 
@@ -118,7 +118,7 @@ This is common in reusable libraries: serialization, ordering, hashing, iteratio
 
 Protocols are excellent when you care about an objet's shape. But not ever abstraction is consumer-owned!
 
-Consider building a framework with a deliberate extension point. In this case, implementations are not objects that happen to expose compatible methods, **they are participants in a lifecycle controller by the framework**. 
+Consider building a framework with a deliberate extension point. In this case, implementations are not objects that happen to expose compatible methods, **they are participants in a lifecycle controller by the framework**.
 
 ### Template Method Pattern
 

@@ -19,6 +19,7 @@ My strongest depth is in backend and infrastructure engineering, particularly sy
 ## Experience
 
 ### Senior Software Engineer
+
 **Unchained** · Remote<br />
 **Mar 2022–Present**
 
@@ -35,6 +36,7 @@ My strongest depth is in backend and infrastructure engineering, particularly sy
 - Implemented **Datadog APM and structured event logging** across a production Flask application, replacing much of the application’s Prometheus-based observability. Instrumented latency and failure paths, managed high-cardinality telemetry, and turned previously silent failures into traceable events and operational dashboards.
 
 ### Software Engineer
+
 **Pizza Hut** · Louisville, KY (Hybrid)<br />
 **Jun 2021–Mar 2022**
 
@@ -45,6 +47,7 @@ My strongest depth is in backend and infrastructure engineering, particularly sy
 - Designed and documented a **virtualized golden-image capture workflow** to replace a process dependent on dedicated physical hardware. Validated the VM-based approach, documented the capture procedure, and trained engineers on the new workflow, reducing image-creation time and removing much of the hardware coordination required by the existing process.
 
 ### IT Resident
+
 **Google**<br />
 **2018–2020**
 

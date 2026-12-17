@@ -15,10 +15,10 @@ There are three common failure modes.
 Consider a function that reads directly from the file system:
 
 ```ts
-import { readFile } from "node:fs/promises";
+import { readFile } from 'node:fs/promises';
 
 export async function loadConfig(): Promise<string> {
-  return readFile("./config.json", "utf8");
+  return readFile('./config.json', 'utf8');
 }
 ```
 
@@ -33,23 +33,21 @@ export interface FileReader {
   read(path: string): Promise<string>;
 }
 
-export async function loadConfig(
-  files: FileReader,
-): Promise<string> {
-  return files.read("./config.json");
+export async function loadConfig(files: FileReader): Promise<string> {
+  return files.read('./config.json');
 }
 ```
 
 The test becomes ordinary:
 
 ```ts
-import { expect, test } from "bun:test";
-import { loadConfig } from "./config";
+import { expect, test } from 'bun:test';
+import { loadConfig } from './config';
 
-test("loads the config file", async () => {
+test('loads the config file', async () => {
   const files = {
     read: async (path: string) => {
-      expect(path).toBe("./config.json");
+      expect(path).toBe('./config.json');
       return '{"mode":"test"}';
     },
   };
@@ -65,19 +63,19 @@ No patching. No import tricks. The dependency is visible where it belongs.
 Mocking is especially dangerous when the test asserts every interaction:
 
 ```ts
-import { expect, mock, test } from "bun:test";
+import { expect, mock, test } from 'bun:test';
 
-test("creates a user", async () => {
+test('creates a user', async () => {
   const repo = {
     findByEmail: mock(async () => null),
     insert: mock(async () => undefined),
   };
 
-  await createUser(repo, "a@example.com");
+  await createUser(repo, 'a@example.com');
 
-  expect(repo.findByEmail).toHaveBeenCalledWith("a@example.com");
+  expect(repo.findByEmail).toHaveBeenCalledWith('a@example.com');
   expect(repo.insert).toHaveBeenCalledWith({
-    email: "a@example.com",
+    email: 'a@example.com',
   });
 });
 ```
@@ -89,13 +87,13 @@ That distinction matters. The implementation could later use an atomic `insertIf
 Prefer a small in-memory implementation and assert the result:
 
 ```ts
-test("creates a user", async () => {
+test('creates a user', async () => {
   const repo = new InMemoryUserRepository();
 
-  const user = await createUser(repo, "a@example.com");
+  const user = await createUser(repo, 'a@example.com');
 
-  expect(user.email).toBe("a@example.com");
-  expect(await repo.findByEmail("a@example.com")).toEqual(user);
+  expect(user.email).toBe('a@example.com');
+  expect(await repo.findByEmail('a@example.com')).toEqual(user);
 });
 ```
 
@@ -110,9 +108,7 @@ Patching creates that seam dynamically at test time. That is useful when working
 Consider this:
 
 ```ts
-export async function sendWelcomeEmail(
-  email: string,
-): Promise<void> {
+export async function sendWelcomeEmail(email: string): Promise<void> {
   const user = await db.users.findByEmail(email);
   const message = renderWelcomeEmail(user);
   await mailer.send(message);
@@ -133,10 +129,7 @@ export interface WelcomeDeps {
   };
 }
 
-export async function sendWelcomeEmail(
-  deps: WelcomeDeps,
-  email: string,
-): Promise<void> {
+export async function sendWelcomeEmail(deps: WelcomeDeps, email: string): Promise<void> {
   const user = await deps.users.findByEmail(email);
   const message = renderWelcomeEmail(user);
   await deps.mailer.send(message);

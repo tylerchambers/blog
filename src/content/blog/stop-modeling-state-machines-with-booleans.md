@@ -18,9 +18,9 @@ Booleans are not intrinsically bad. Most codebases contain thousands of perfectl
 
 ```ts
 type User = {
-  isAdmin: boolean
-  hasAcceptedTerms: boolean
-}
+  isAdmin: boolean;
+  hasAcceptedTerms: boolean;
+};
 ```
 
 Those are independent binary facts. A user can be an administrator or not. They can have accepted the terms or not. All four combinations are meaningful.
@@ -31,9 +31,9 @@ Consider:
 
 ```ts
 type Job = {
-  started: boolean
-  completed: boolean
-}
+  started: boolean;
+  completed: boolean;
+};
 ```
 
 The intended states are presumably:
@@ -59,14 +59,11 @@ We needed three states and represented them using two independent booleans. Two 
 The type should probably have been:
 
 ```ts
-type JobStatus =
-  | "pending"
-  | "running"
-  | "completed"
+type JobStatus = 'pending' | 'running' | 'completed';
 
 type Job = {
-  status: JobStatus
-}
+  status: JobStatus;
+};
 ```
 
 This is the useful part of the advice about booleans: **if several values jointly describe one state machine, model the state machine.**
@@ -79,9 +76,9 @@ Given:
 
 ```ts
 type State = {
-  foo: boolean
-  bar: boolean
-}
+  foo: boolean;
+  bar: boolean;
+};
 ```
 
 the possible values are the Cartesian product of the possibilities for `foo` and `bar`:
@@ -101,13 +98,10 @@ A structure containing multiple independent fields is, roughly speaking, a produ
 A union behaves differently:
 
 ```ts
-type State =
-  | { kind: "foo" }
-  | { kind: "bar" }
-  | { kind: "baz" }
+type State = { kind: 'foo' } | { kind: 'bar' } | { kind: 'baz' };
 ```
 
-This says the value is one alternative *or* another *or* another.
+This says the value is one alternative _or_ another _or_ another.
 
 Conceptually:
 
@@ -127,9 +121,9 @@ but the program says:
 
 ```ts
 {
-  isA: boolean
-  isB: boolean
-  isC: boolean
+  isA: boolean;
+  isB: boolean;
+  isC: boolean;
 }
 ```
 
@@ -147,10 +141,10 @@ Suppose a dialog can operate in three modes:
 
 ```ts
 type DialogProps = {
-  isCreating: boolean
-  isEditing: boolean
-  isViewing: boolean
-}
+  isCreating: boolean;
+  isEditing: boolean;
+  isViewing: boolean;
+};
 ```
 
 The caller can now provide:
@@ -170,14 +164,11 @@ None of those facts are present in the type.
 The obvious replacement is:
 
 ```ts
-type DialogMode =
-  | "create"
-  | "edit"
-  | "view"
+type DialogMode = 'create' | 'edit' | 'view';
 
 type DialogProps = {
-  mode: DialogMode
-}
+  mode: DialogMode;
+};
 ```
 
 I would usually use a string union here rather than TypeScript's `enum` keyword, but that distinction is beside the point.
@@ -204,10 +195,10 @@ Consider a payment result:
 
 ```ts
 type PaymentResult = {
-  success: boolean
-  paymentId?: string
-  error?: string
-}
+  success: boolean;
+  paymentId?: string;
+  error?: string;
+};
 ```
 
 There are obvious implicit rules here.
@@ -221,8 +212,8 @@ But none of those rules are actually encoded:
 ```ts
 const result: PaymentResult = {
   success: true,
-  error: "Card declined",
-}
+  error: 'Card declined',
+};
 ```
 
 This is legal TypeScript.
@@ -232,13 +223,13 @@ A discriminated union makes the dependency explicit:
 ```ts
 type PaymentResult =
   | {
-      success: true
-      paymentId: string
+      success: true;
+      paymentId: string;
     }
   | {
-      success: false
-      error: string
-    }
+      success: false;
+      error: string;
+    };
 ```
 
 Now the state and the data belonging to that state cannot drift apart.
@@ -247,9 +238,9 @@ Notice that the discriminator is itself still a boolean.
 
 ```ts
 if (result.success) {
-  console.log(result.paymentId)
+  console.log(result.paymentId);
 } else {
-  console.error(result.error)
+  console.error(result.error);
 }
 ```
 
@@ -265,17 +256,17 @@ Suppose an approval process is represented like this:
 
 ```ts
 type Request = {
-  isDraft: boolean
-  isSubmitted: boolean
-  isApproved: boolean
-  isRejected: boolean
+  isDraft: boolean;
+  isSubmitted: boolean;
+  isApproved: boolean;
+  isRejected: boolean;
 
-  submittedAt?: Date
-  approvedAt?: Date
-  approvedBy?: UserId
-  rejectedAt?: Date
-  rejectionReason?: string
-}
+  submittedAt?: Date;
+  approvedAt?: Date;
+  approvedBy?: UserId;
+  rejectedAt?: Date;
+  rejectionReason?: string;
+};
 ```
 
 This is an impressive number of opportunities to construct nonsense.
@@ -295,24 +286,24 @@ Or the type can simply describe the model:
 ```ts
 type Request =
   | {
-      status: "draft"
+      status: 'draft';
     }
   | {
-      status: "submitted"
-      submittedAt: Date
+      status: 'submitted';
+      submittedAt: Date;
     }
   | {
-      status: "approved"
-      submittedAt: Date
-      approvedAt: Date
-      approvedBy: UserId
+      status: 'approved';
+      submittedAt: Date;
+      approvedAt: Date;
+      approvedBy: UserId;
     }
   | {
-      status: "rejected"
-      submittedAt: Date
-      rejectedAt: Date
-      reason: string
-    }
+      status: 'rejected';
+      submittedAt: Date;
+      rejectedAt: Date;
+      reason: string;
+    };
 ```
 
 Now an approved request necessarily has an approver.

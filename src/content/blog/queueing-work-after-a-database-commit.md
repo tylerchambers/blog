@@ -27,7 +27,7 @@ await db.transaction(async (tx) => {
   const order = await createOrder(tx, input);
 
   await tx.insert(outbox).values({
-    type: "fulfill-order",
+    type: 'fulfill-order',
     payload: { orderId: order.id },
   });
 });
@@ -66,7 +66,7 @@ await unitOfWork.run(async ({ db, afterCommit }) => {
   const order = await createOrder(db, input);
 
   afterCommit(() =>
-    queue.add("fulfill-order", {
+    queue.add('fulfill-order', {
       orderId: order.id,
     }),
   );
