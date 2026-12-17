@@ -8,7 +8,7 @@ Use pnpm for this project. The repository pins pnpm in `package.json`:
 
 ```sh
 corepack enable
-corepack prepare pnpm@11.9.0 --activate
+corepack prepare pnpm@11.29.1 --activate
 pnpm install
 ```
 
@@ -18,7 +18,7 @@ Check the active pnpm version if anything looks off:
 pnpm --version
 ```
 
-Expected: `11.9.0`.
+Expected: `11.29.1`.
 
 ## Add a post
 
